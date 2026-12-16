@@ -1,0 +1,72 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "local>halvorot/renovate-config"
+  ],
+  "packageRules": [
+    {
+      "matchManagers": [
+        "npm"
+      ],
+      "matchFileNames": [
+        "client/**"
+      ],
+      "matchDepTypes": [
+        "devDependencies"
+      ],
+      "matchUpdateTypes": [
+        "minor",
+        "patch"
+      ],
+      "groupName": "frontend development dependencies"
+    },
+    {
+      "matchManagers": [
+        "npm"
+      ],
+      "matchFileNames": [
+        "client/**"
+      ],
+      "matchDepTypes": [
+        "dependencies"
+      ],
+      "matchUpdateTypes": [
+        "minor",
+        "patch"
+      ],
+      "groupName": "frontend production dependencies"
+    },
+    {
+      "matchManagers": [
+        "gradle"
+      ],
+      "matchFileNames": [
+        "server/**"
+      ],
+      "matchPackageNames": [
+        "org.jetbrains.kotlin*"
+      ],
+      "matchUpdateTypes": [
+        "minor",
+        "patch"
+      ],
+      "groupName": "Kotlin dependencies"
+    },
+    {
+      "matchManagers": [
+        "gradle"
+      ],
+      "matchFileNames": [
+        "server/**"
+      ],
+      "matchPackageNames": [
+        "io.ktor*"
+      ],
+      "matchUpdateTypes": [
+        "minor",
+        "patch"
+      ],
+      "groupName": "Ktor dependencies"
+    }
+  ]
+}
