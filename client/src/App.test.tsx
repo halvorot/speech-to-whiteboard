@@ -8,5 +8,5 @@ test('starts with the sign-up screen when there is no authenticated session', as
   vi.stubEnv('VITE_SUPABASE_PUBLISHABLE_KEY', 'ci-placeholder');
   const { default: App } = await import('./App');
   render(<App />);
-  expect(await screen.findByText('Create your account')).toBeInTheDocument();
+  expect(await screen.findByText('Create your account')).toBeTruthy();
 });
