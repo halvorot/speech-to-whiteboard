@@ -8,10 +8,6 @@ services:
       - "8080:8080"
     env_file:
       - .env.docker
-    environment:
-      - SUPABASE_URL=${SUPABASE_URL}
-      - DEEPGRAM_API_KEY=${DEEPGRAM_API_KEY}
-      - GROQ_API_KEY=${GROQ_API_KEY}
     networks:
       - voiceboard-network
     restart: unless-stopped
@@ -27,14 +23,13 @@ services:
       context: ./client
       dockerfile: Dockerfile
       args:
-        - VITE_SUPABASE_URL=${VITE_SUPABASE_URL}
-        - VITE_SUPABASE_PUBLISHABLE_KEY=${VITE_SUPABASE_PUBLISHABLE_KEY}
-        - VITE_WS_URL=${VITE_WS_URL:-ws://localhost:8080/ws}
+        VITE_SUPABASE_URL: ${VITE_SUPABASE_URL:?Set VITE_SUPABASE_URL in .env.docker}
+        VITE_SUPABASE_PUBLISHABLE_KEY: ${VITE_SUPABASE_PUBLISHABLE_KEY:?Set VITE_SUPABASE_PUBLISHABLE_KEY in .env.docker}
+        VITE_WS_URL: ${VITE_WS_URL:-ws://localhost:8080/ws}
+        VITE_TLDRAW_LICENSE_KEY: ${VITE_TLDRAW_LICENSE_KEY:-}
     container_name: voiceboard-client
     ports:
       - "3000:80"
-    env_file:
-      - .env.docker
     networks:
       - voiceboard-network
     depends_on:

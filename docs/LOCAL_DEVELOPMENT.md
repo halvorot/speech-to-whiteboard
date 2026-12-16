@@ -21,10 +21,11 @@ make supabase-start
 # API: http://127.0.0.1:54321
 ```
 
-**2. Add Deepgram Key:**
-Edit `server/.env` and add your Deepgram API key:
+**2. Add API keys:**
+Edit `server/.env` and add your Deepgram and Groq API keys:
 ```env
 DEEPGRAM_API_KEY=your-actual-key-here
+GROQ_API_KEY=your-actual-groq-key-here
 ```
 
 **3. Start Application:**
@@ -94,7 +95,9 @@ VITE_WS_URL=ws://localhost:8080/ws
 `server/.env`:
 ```env
 SUPABASE_URL=https://xxxxx.supabase.co
+DATABASE_URL=jdbc:postgresql://your-db-host:5432/postgres?user=postgres&password=your-db-password
 DEEPGRAM_API_KEY=your-deepgram-key
+GROQ_API_KEY=your-groq-key
 PORT=8080
 ```
 

@@ -57,7 +57,7 @@ See the full screen recording [here](docs/screen-recording-db-server-client-diag
 
 - Node.js 22.22.2+ (Vitest 5 requires 22.12+; the locked frontend tree requires 22.22.2)
 - Java 21
-- Gradle 8.12 (via Homebrew or wrapper)
+- Gradle 9.9.0 (via the included wrapper)
 - Supabase account (for auth + PostgreSQL database)
 - Deepgram API account (for speech-to-text)
 - Groq API account (for Llama 3.3 70B command interpretation)
@@ -67,7 +67,7 @@ See the full screen recording [here](docs/screen-recording-db-server-client-diag
 ```bash
 make install        # Install dependencies
 make setup-local    # Start local Supabase + create .env files
-# Add Deepgram API key to server/.env
+# Add Deepgram and Groq API keys to server/.env
 make dev-server     # Terminal 1
 make dev-client     # Terminal 2
 ```
@@ -114,6 +114,7 @@ VITE_WS_URL=ws://localhost:8080/ws
 **Server** (`server/.env`):
 ```env
 SUPABASE_URL=https://your-project.supabase.co
+DATABASE_URL=jdbc:postgresql://your-db-host:5432/postgres?user=postgres&password=your-db-password
 DEEPGRAM_API_KEY=your-deepgram-api-key
 GROQ_API_KEY=your-groq-api-key
 PORT=8080
@@ -168,6 +169,24 @@ make build         # Build both client and server
 make clean         # Clean build artifacts
 make check-env     # Verify environment setup
 ```
+
+## Running with Docker Compose
+
+Copy `.env.docker.example` to `.env.docker` and fill in the Supabase URL,
+database JDBC URL, Deepgram and Groq keys, and public frontend settings.
+Use a database and Supabase API that are reachable from the server container;
+`localhost` inside the container is not your host machine.
+
+```bash
+cp .env.docker.example .env.docker
+# Edit .env.docker before starting
+docker compose --env-file .env.docker up --build
+```
+
+Open http://localhost:3000. The backend runs on port 8080.
+Frontend `VITE_*` settings are embedded when building the image, so rebuild
+when they change. For a public HTTPS deployment, set `VITE_WS_URL` to your
+public `wss://` endpoint and provide your tldraw license as appropriate.
 
 ## Usage
 

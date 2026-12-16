@@ -60,13 +60,15 @@ setup-local:
 	@echo "VITE_SUPABASE_PUBLISHABLE_KEY=$$(grep ANON_KEY /tmp/supabase-env.txt | cut -d= -f2)" >> client/.env
 	@echo "VITE_WS_URL=ws://localhost:8080/ws" >> client/.env
 	@echo "SUPABASE_URL=http://127.0.0.1:54321" > server/.env
+	@echo "DATABASE_URL=jdbc:postgresql://127.0.0.1:54322/postgres?user=postgres&password=postgres" >> server/.env
 	@echo "DEEPGRAM_API_KEY=your-deepgram-api-key" >> server/.env
+	@echo "GROQ_API_KEY=your-groq-api-key" >> server/.env
 	@echo "PORT=8080" >> server/.env
 	@echo "✓ Environment files created with local Supabase credentials"
 	@echo "\n📋 Local Supabase Dashboard: http://127.0.0.1:54323"
 	@echo "📧 Studio Email: test@test.com"
 	@echo "🔑 Studio Password: test1234"
-	@echo "\n⚠ Don't forget to add your Deepgram API key to server/.env"
+	@echo "\n⚠ Don't forget to add your Deepgram and Groq API keys to server/.env"
 
 # Development
 dev-client:
