@@ -57,16 +57,30 @@ jobs:
         with:
           distribution: 'temurin'
           java-version: '21'
-          cache: 'gradle'
-          cache-dependency-path: |
-            server/*.gradle*
-            server/gradle/wrapper/gradle-wrapper.properties
-
+      # Use a single Gradle cache owner, including wrapper distributions and
+      # downloaded dependencies, to avoid redundant network requests.
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v6.4.1
+        with:
+          cache-overwrite-existing: true
 
       - name: Build and test
-        run: chmod +x gradlew && ./gradlew build --no-daemon
+        shell: bash
+        run: |
+          chmod +x gradlew
+          log="$(mktemp)"
+          trap 'rm -f "$log"' EXIT
+          for attempt in 1 2 3; do
+            if ./gradlew build --no-daemon 2>&1 | tee "$log"; then
+              exit 0
+            fi
+            # Retry only repository rate limits, not compile or test failures.
+            if ! grep -q 'Received status code 429' "$log" || [ "$attempt" -eq 3 ]; then
+              exit 1
+            fi
+            echo "Dependency registry rate limited the build; retrying in $((30 * attempt)) seconds."
+            sleep "$((30 * attempt))"
+          done
 
   docker-publish:
     runs-on: ubuntu-latest
