@@ -18,6 +18,8 @@ ENV VITE_TLDRAW_LICENSE_KEY=${VITE_TLDRAW_LICENSE_KEY}
 
 COPY . .
 
+RUN test -n "$VITE_SUPABASE_URL" && test -n "$VITE_SUPABASE_PUBLISHABLE_KEY" \
+  || (echo "VITE_SUPABASE_URL and VITE_SUPABASE_PUBLISHABLE_KEY are required" >&2; exit 1)
 RUN npm run build
 
 FROM nginx:alpine
